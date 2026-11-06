@@ -40,3 +40,4 @@ class StoreProductoRequest extends FormRequest
         ];
     }
 }
+

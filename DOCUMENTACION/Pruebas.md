@@ -40,3 +40,4 @@ php artisan test
 - **Pruebas aprobadas:** 18 (100%)
 - **Total de aserciones (Assertions):** 117
 - **Fallos / Errores:** 0
+

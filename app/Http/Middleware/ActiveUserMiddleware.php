@@ -37,3 +37,4 @@ class ActiveUserMiddleware
         return $next($request);
     }
 }
+

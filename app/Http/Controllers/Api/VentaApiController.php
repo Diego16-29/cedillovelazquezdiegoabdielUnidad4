@@ -75,3 +75,4 @@ class VentaApiController extends Controller
         }
     }
 }
+

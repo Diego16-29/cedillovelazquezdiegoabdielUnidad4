@@ -28,3 +28,4 @@ class ClienteFactory extends Factory
         ];
     }
 }
+

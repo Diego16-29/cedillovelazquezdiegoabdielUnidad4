@@ -42,3 +42,4 @@ class ProductoFactory extends Factory
         ]);
     }
 }
+

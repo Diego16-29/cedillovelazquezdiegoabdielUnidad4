@@ -148,3 +148,4 @@ class ClientesProductosInventarioTest extends TestCase
         $this->assertEquals(20, $producto->fresh()->existencias);
     }
 }
+

@@ -37,3 +37,4 @@ class StoreVentaRequest extends FormRequest
         ];
     }
 }
+

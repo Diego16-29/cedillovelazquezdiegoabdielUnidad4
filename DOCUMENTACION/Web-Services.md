@@ -147,3 +147,4 @@ Todos los endpoints de recursos están protegidos por el middleware `auth:sanctu
   ]
 }
 ```
+

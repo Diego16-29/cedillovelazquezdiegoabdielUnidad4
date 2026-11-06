@@ -28,3 +28,4 @@ interface ClienteRepositoryInterface
 
     public function delete(Cliente $cliente): bool;
 }
+

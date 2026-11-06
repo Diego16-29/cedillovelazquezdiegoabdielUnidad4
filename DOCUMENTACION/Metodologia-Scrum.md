@@ -62,3 +62,4 @@ Desarrollar **SIGE (Sistema Integral de Gestión Empresarial)**, una aplicación
 3. Las entradas del usuario se validan y sanitizan del lado del servidor mediante `FormRequest`.
 4. Las operaciones críticas de inventario y ventas se ejecutan dentro de transacciones de base de datos.
 5. Las pruebas automatizadas correspondientes en **PHPUnit** se ejecutan exitosamente sin errores.
+

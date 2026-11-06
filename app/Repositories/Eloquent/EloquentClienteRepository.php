@@ -66,3 +66,4 @@ class EloquentClienteRepository implements ClienteRepositoryInterface
         return (bool) $cliente->delete();
     }
 }
+

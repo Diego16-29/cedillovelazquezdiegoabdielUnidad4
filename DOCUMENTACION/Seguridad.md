@@ -57,3 +57,4 @@ El proyecto **SIGE** implementa los **12 mecanismos de seguridad** solicitados e
 ## 12. Limitación de Intentos de Inicio de Sesión (Rate Limiting)
 - **Implementación:** `LoginRequest` y `RateLimiter::for('login')` en `AppServiceProvider` limitan a un máximo de **5 intentos fallidos por minuto** por combinación de correo electrónico e dirección IP (`email|ip`), bloqueando ataques de fuerza bruta y disparando el evento `Illuminate\Auth\Events\Lockout`.
 - **Archivos:** `app/Http/Requests/LoginRequest.php`, `app/Providers/AppServiceProvider.php`, `routes/web.php`, `routes/api.php`.
+

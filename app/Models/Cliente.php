@@ -72,3 +72,4 @@ class Cliente extends Model
         });
     }
 }
+

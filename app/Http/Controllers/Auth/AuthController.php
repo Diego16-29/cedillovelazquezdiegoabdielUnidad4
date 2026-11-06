@@ -129,3 +129,4 @@ class AuthController extends Controller
             ->with('success', 'Su contraseña ha sido actualizada exitosamente. Ahora puede iniciar sesión.');
     }
 }
+

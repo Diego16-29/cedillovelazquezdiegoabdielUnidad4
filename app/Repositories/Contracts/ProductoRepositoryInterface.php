@@ -30,3 +30,4 @@ interface ProductoRepositoryInterface
 
     public function delete(Producto $producto): bool;
 }
+

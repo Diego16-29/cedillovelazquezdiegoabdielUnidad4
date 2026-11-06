@@ -57,3 +57,4 @@ class ExternalWebServicesTest extends TestCase
         $this->assertEquals('Resend REST Web Service', $resultado['provider']);
     }
 }
+

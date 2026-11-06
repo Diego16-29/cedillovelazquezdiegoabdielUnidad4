@@ -80,3 +80,4 @@ El esquema relacional consta de **8 tablas principales** de negocio más las tab
 - `users` (1) ─── (N) `ventas` (`user_id` FK)
 - `ventas` (1) ─── (N) `venta_detalles` (`venta_id` FK con `cascadeOnDelete`)
 - `productos` (1) ─── (N) `venta_detalles` (`producto_id` FK con `restrictOnDelete`)
+

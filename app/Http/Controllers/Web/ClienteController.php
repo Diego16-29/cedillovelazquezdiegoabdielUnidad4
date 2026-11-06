@@ -86,3 +86,4 @@ class ClienteController extends Controller
             ->with('success', 'Cliente eliminado exitosamente.');
     }
 }
+

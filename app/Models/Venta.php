@@ -66,3 +66,4 @@ class Venta extends Model
         return $this->hasMany(VentaDetalle::class, 'venta_id');
     }
 }
+

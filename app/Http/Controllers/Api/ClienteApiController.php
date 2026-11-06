@@ -112,3 +112,4 @@ class ClienteApiController extends Controller
         ], 200);
     }
 }
+

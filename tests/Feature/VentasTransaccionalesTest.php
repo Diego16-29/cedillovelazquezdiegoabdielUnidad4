@@ -88,3 +88,4 @@ class VentasTransaccionalesTest extends TestCase
         $this->assertEquals(2, $productoSinStock->fresh()->existencias);
     }
 }
+

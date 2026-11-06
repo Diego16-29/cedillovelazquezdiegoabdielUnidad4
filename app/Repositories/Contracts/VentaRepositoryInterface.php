@@ -13,3 +13,4 @@ interface VentaRepositoryInterface
 
     public function findOrFail(int $id): Venta;
 }
+

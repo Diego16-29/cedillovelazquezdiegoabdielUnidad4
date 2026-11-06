@@ -506,3 +506,4 @@
     @stack('scripts')
 </body>
 </html>
+

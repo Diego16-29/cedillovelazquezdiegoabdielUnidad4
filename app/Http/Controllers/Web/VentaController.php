@@ -87,3 +87,4 @@ class VentaController extends Controller
         return $pdf->download("comprobante-{$ventaDetalle->folio}.pdf");
     }
 }
+

@@ -34,3 +34,4 @@ class StoreInventarioMovimientoRequest extends FormRequest
         ];
     }
 }
+

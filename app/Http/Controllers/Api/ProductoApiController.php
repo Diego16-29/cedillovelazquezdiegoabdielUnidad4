@@ -130,3 +130,4 @@ class ProductoApiController extends Controller
         ], 200);
     }
 }
+

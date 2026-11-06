@@ -131,3 +131,4 @@ class ProductoController extends Controller
         return back()->with('success', 'Categoría creada exitosamente.');
     }
 }
+

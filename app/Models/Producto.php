@@ -113,3 +113,4 @@ class Producto extends Model
         return $query->whereColumn('existencias', '<=', 'stock_minimo');
     }
 }
+

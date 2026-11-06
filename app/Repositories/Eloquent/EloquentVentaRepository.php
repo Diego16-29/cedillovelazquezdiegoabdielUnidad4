@@ -45,3 +45,4 @@ class EloquentVentaRepository implements VentaRepositoryInterface
             ->findOrFail($id);
     }
 }
+

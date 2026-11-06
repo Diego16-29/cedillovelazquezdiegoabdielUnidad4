@@ -33,3 +33,4 @@ class RoleFactory extends Factory
         ]);
     }
 }
+

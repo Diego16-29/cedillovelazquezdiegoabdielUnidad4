@@ -50,3 +50,4 @@ class UpdateProductoRequest extends FormRequest
         ];
     }
 }
+
