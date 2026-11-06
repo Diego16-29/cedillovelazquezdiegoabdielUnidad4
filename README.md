@@ -44,8 +44,8 @@ Aplicación web empresarial desarrollada con **Laravel**, **MySQL**, **Bootstrap
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/usuario/CedilloVelazquezDiegoAbdielUnidad3.git
-   cd CedilloVelazquezDiegoAbdielUnidad3
+   git clone https://github.com/Diego16-29/CedilloVelazquezDiegoAbdiel_DWI_U3.git
+   cd CedilloVelazquezDiegoAbdiel_DWI_U3
    ```
 
 2. **Instalar dependencias de PHP con Composer:**
