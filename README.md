@@ -1,58 +1,177 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIGE — Sistema Integral de Gestión Empresarial
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web empresarial desarrollada con **Laravel**, **MySQL**, **Bootstrap 5** y **Chart.js** para el proyecto académico de **Ingeniería en Desarrollo de Software**. Centraliza la administración de usuarios y roles, clientes, catálogo de productos, control de inventario (Kardex), punto de venta transaccional (POS), reportes ejecutivos (PDF/Excel), integración con servicios web de terceros y una API REST propia protegida con **Laravel Sanctum**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1. Descripción General
+**SIGE** permite operar una pequeña o mediana empresa bajo una arquitectura limpia (**MVC + Repository Pattern + Service Layer Pattern + Dependency Injection**), garantizando que toda la información operativa provenga en tiempo real de **MySQL** y que las ventas afecten automáticamente las existencias mediante transacciones ACID (`DB::transaction` + `lockForUpdate`).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 2. Tecnologías Utilizadas
 
-## Learning Laravel
+### Backend
+- **PHP 8.3** (Ejecución directa por CLI/Servidor integrado sin XAMPP)
+- **Laravel Framework**
+- **Eloquent ORM**
+- **Laravel Sanctum** (Autenticación de API REST mediante tokens Bearer)
+- **DomPDF (`barryvdh/laravel-dompdf`)** (Generación de comprobantes y reportes ejecutivos en PDF)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Frontend
+- **HTML5 & CSS3** (Paleta corporativa `#F5F6FA`, `#172033`, `#2563EB`, `#FFFFFF`, `#1E293B`, `#64748B`)
+- **Bootstrap 5.3 & Bootstrap Icons**
+- **Blade Templates**
+- **JavaScript ES6+ & Chart.js 4.4**
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Base de Datos y Herramientas
+- **MySQL / MariaDB** (Relacional con llaves foráneas, restricciones e índices)
+- **Git & GitHub** (Flujo Gitflow: `main`, `develop`, `feature/*`)
+- **Postman** (Colección incluida en `DOCUMENTACION/SIGE_Postman_Collection.json`)
+- **PHPUnit 12.5** (Suite de pruebas automatizadas)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## 3. Requisitos del Sistema
+- **PHP** >= 8.2 con extensiones `pdo_mysql`, `mbstring`, `openssl`, `curl`, `gd`, `zip`, `bcmath`.
+- **Composer** >= 2.x.
+- **Servidor MySQL / MariaDB** activo en el puerto `3306` (Sin utilizar XAMPP).
+- **Git** >= 2.x.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## 4. Instalación y Configuración Paso a Paso
 
-php artisan boost:install
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/usuario/CedilloVelazquezDiegoAbdielUnidad3.git
+   cd CedilloVelazquezDiegoAbdielUnidad3
+   ```
+
+2. **Instalar dependencias de PHP con Composer:**
+   ```bash
+   composer install
+   ```
+
+3. **Configurar el archivo de variables de entorno:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. **Crear las bases de datos en MySQL (`sige_db` y `sige_test`):**
+   ```sql
+   CREATE DATABASE IF NOT EXISTS sige_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE IF NOT EXISTS sige_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+5. **Ejecutar migraciones y seeders de demostración:**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+---
+
+## 5. Variables de Entorno Necesarias (`.env`)
+
+```env
+APP_NAME="SIGE - Sistema Integral de Gestión Empresarial"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sige_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+# Web Service Externo 1: API de Tipo de Cambio
+EXCHANGE_RATE_API_URL=https://open.er-api.com/v6/latest/MXN
+EXCHANGE_RATE_FALLBACK_URL=https://api.frankfurter.dev/v1/latest
+EXCHANGE_RATE_BASE_CURRENCY=MXN
+
+# Web Service Externo 2: Servicio de Correo Electrónico (Resend / Mailtrap)
+RESEND_API_URL=https://api.resend.com/emails
+RESEND_API_KEY=
+MAILTRAP_API_URL=https://sandbox.api.mailtrap.io/api/send
+MAILTRAP_API_TOKEN=
+MAILTRAP_INBOX_ID=
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 6. Comandos para Ejecutar el Proyecto
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **Iniciar el servidor de desarrollo de Laravel Artisan:**
+  ```bash
+  php artisan serve
+  ```
+  Acceder desde el navegador en: `http://127.0.0.1:8000`
 
-## Code of Conduct
+- **Ejecutar las pruebas automatizadas con PHPUnit:**
+  ```bash
+  php artisan test
+  ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Verificar estilo de código con Laravel Pint:**
+  ```bash
+  vendor/bin/pint
+  ```
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 7. Credenciales de Demostración
 
-## License
+El seeder (`DatabaseSeeder.php`) crea los siguientes usuarios listos para evaluación:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Rol | Correo Electrónico | Contraseña | Permisos |
+| :--- | :--- | :--- | :--- |
+| **Administrador** | `admin@sige.com` | `Admin1234*` | Acceso total (incluyendo gestión de Usuarios y Roles). |
+| **Empleado (Ventas)** | `empleado@sige.com` | `Empleado1234*` | Acceso a Dashboard, Clientes, Productos, Inventario, Ventas y Reportes. |
+| **Empleado (Almacén)** | `almacen@sige.com` | `Empleado1234*` | Acceso a Dashboard, Clientes, Productos, Inventario, Ventas y Reportes. |
+
+---
+
+## 8. Documentación de la API REST Propia
+
+La colección lista para importar en **Postman** se encuentra en [`DOCUMENTACION/SIGE_Postman_Collection.json`](DOCUMENTACION/SIGE_Postman_Collection.json).
+
+- **Autenticación:** `POST /api/login` (devuelve `access_token` Bearer de Laravel Sanctum) y `POST /api/logout`.
+- **Productos:**
+  - `GET /api/productos`
+  - `GET /api/productos/{id}`
+  - `POST /api/productos`
+  - `PUT /api/productos/{id}`
+  - `DELETE /api/productos/{id}`
+- **Clientes:**
+  - `GET /api/clientes`
+  - `GET /api/clientes/{id}`
+  - `POST /api/clientes`
+  - `PUT /api/clientes/{id}`
+  - `DELETE /api/clientes/{id}`
+- **Ventas:**
+  - `GET /api/ventas`
+  - `GET /api/ventas/{id}`
+  - `POST /api/ventas`
+
+---
+
+## 9. Integraciones de Web Services Externos
+
+1. **API de Tipo de Cambio (`ExchangeRateService`):**
+   - Consulta en tiempo real `https://open.er-api.com/v6/latest/MXN` (y `https://api.frankfurter.dev/v1/latest` como respaldo) para mostrar las cotizaciones `USD`, `EUR`, `CAD` y `GBP` en el Dashboard ejecutivo.
+2. **Servicio Externo de Correo Electrónico (`ExternalMailService`):**
+   - Integra los endpoints REST de **Resend** (`POST https://api.resend.com/emails`) y **Mailtrap** (`POST https://sandbox.api.mailtrap.io/api/send`) para el envío de enlaces de recuperación de contraseña y notificaciones operativas desde el Dashboard.
+
+---
+
+## 10. Documentación Técnica Complementaria
+En la carpeta [`DOCUMENTACION/`](DOCUMENTACION/) se encuentran los manuales detallados del proyecto:
+- [`DOCUMENTACION/Metodologia-Scrum.md`](DOCUMENTACION/Metodologia-Scrum.md)
+- [`DOCUMENTACION/Arquitectura.md`](DOCUMENTACION/Arquitectura.md)
+- [`DOCUMENTACION/Seguridad.md`](DOCUMENTACION/Seguridad.md)
+- [`DOCUMENTACION/Web-Services.md`](DOCUMENTACION/Web-Services.md)
+- [`DOCUMENTACION/Pruebas.md`](DOCUMENTACION/Pruebas.md)
+- [`DOCUMENTACION/SIGE_Postman_Collection.json`](DOCUMENTACION/SIGE_Postman_Collection.json)
