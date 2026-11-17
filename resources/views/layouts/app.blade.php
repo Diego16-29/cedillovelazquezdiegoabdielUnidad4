@@ -438,8 +438,13 @@
         </main>
 
         <footer class="py-3 px-4 border-top bg-white text-muted small d-flex flex-wrap justify-content-between align-items-center">
-            <span><strong>SIGE</strong> &mdash; Sistema Integral de Gestión Empresarial</span>
-            <span>Ingeniería en Desarrollo de Software &bull; Laravel {{ app()->version() }} &bull; PHP {{ PHP_VERSION }}</span>
+            <span><strong>SIGE v1.0.1</strong> &mdash; Sistema Integral de Gestión Empresarial</span>
+            <span class="d-flex align-items-center gap-2">
+                <a href="{{ route('api.status') }}" target="_blank" class="badge badge-soft-success text-decoration-none">
+                    <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i>API Online
+                </a>
+                <span>Ingeniería en Desarrollo de Software &bull; Laravel {{ app()->version() }} &bull; PHP {{ PHP_VERSION }}</span>
+            </span>
         </footer>
     </div>
 

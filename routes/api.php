@@ -7,6 +7,16 @@ use App\Http\Controllers\Api\VentaApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+// Endpoint público de estado del servicio API REST
+Route::get('/status', function () {
+    return response()->json([
+        'status' => 'online',
+        'system' => 'SIGE - Sistema Integral de Gestión Empresarial',
+        'version' => '1.0.1',
+        'timestamp' => now()->toIso8601String(),
+    ]);
+})->name('api.status');
+
 // Endpoint público para obtener token Bearer mediante Laravel Sanctum
 Route::post('/login', [AuthApiController::class, 'login'])
     ->middleware('throttle:login')
