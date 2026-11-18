@@ -5,6 +5,40 @@
 @section('page_subtitle', 'Resumen general de operaciones, inventario, ventas y servicios externos en tiempo real')
 
 @section('content')
+    <!-- Banner Ejecutivo SaaS de Bienvenida y Accesos Rápidos -->
+    <div class="sige-hero-banner p-4 mb-4">
+        <div class="row align-items-center justify-content-between g-3">
+            <div class="col-12 col-lg-7">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-white bg-opacity-10 text-white border border-light border-opacity-25 rounded-pill px-3 py-1">
+                        <i class="bi bi-shield-check me-1 text-info"></i>Panel Corporativo SIGE
+                    </span>
+                    <span class="badge bg-success bg-opacity-25 text-white border border-success border-opacity-25 rounded-pill px-3 py-1">
+                        {{ auth()->user()?->role?->nombre ?? 'Usuario Activo' }}
+                    </span>
+                </div>
+                <h2 class="h4 fw-bold mb-1 text-white">Bienvenido de nuevo, {{ auth()->user()?->name }}</h2>
+                <p class="text-white-50 small mb-0">
+                    Monitoreo en tiempo real de facturación, existencias en almacén, divisas internacionales y servicios externos conectados a MySQL.
+                </p>
+            </div>
+            <div class="col-12 col-lg-auto d-flex flex-wrap gap-2">
+                <a href="{{ route('ventas.create') }}" class="btn btn-light fw-semibold btn-sm px-3 py-2 shadow-sm">
+                    <i class="bi bi-cart-plus-fill text-primary me-1"></i> Punto de Venta (POS)
+                </a>
+                <a href="{{ route('productos.create') }}" class="btn btn-outline-light btn-sm px-3 py-2">
+                    <i class="bi bi-box-seam me-1"></i> + Producto
+                </a>
+                <a href="{{ route('clientes.create') }}" class="btn btn-outline-light btn-sm px-3 py-2">
+                    <i class="bi bi-person-plus me-1"></i> + Cliente
+                </a>
+                <a href="{{ route('reportes.index') }}" class="btn btn-outline-light btn-sm px-3 py-2">
+                    <i class="bi bi-file-earmark-bar-graph me-1"></i> Reportes
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- Tarjetas Estadísticas Principales -->
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-6 col-xl">

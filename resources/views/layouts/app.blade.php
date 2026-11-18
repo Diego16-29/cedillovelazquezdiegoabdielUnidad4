@@ -143,9 +143,10 @@
 
         /* Topbar */
         .sige-topbar {
-            background-color: var(--sige-white);
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--sige-border);
-            height: 68px;
+            height: 70px;
             padding: 0 1.75rem;
             display: flex;
             align-items: center;
@@ -164,14 +165,36 @@
         .sige-card {
             background-color: var(--sige-white);
             border: 1px solid var(--sige-border);
-            border-radius: 0.85rem;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            border-radius: 0.95rem;
+            box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
+            transition: box-shadow 0.22s ease, transform 0.22s ease;
+        }
+
+        .sige-stat-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sige-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2563EB 0%, #60A5FA 100%);
         }
 
         .sige-stat-card:hover {
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .sige-hero-banner {
+            background: linear-gradient(135deg, #172033 0%, #1E293B 58%, #2563EB 100%);
+            border-radius: 1rem;
+            color: #FFFFFF;
+            box-shadow: 0 12px 28px -8px rgba(23, 32, 51, 0.35);
         }
 
         .stat-icon {
@@ -374,7 +397,12 @@
             </div>
 
             <div class="d-flex align-items-center gap-3">
-                <a href="{{ route('ventas.create') }}" class="btn btn-primary btn-sm d-none d-md-inline-flex align-items-center gap-2">
+                <span class="badge bg-light text-secondary border d-none d-xl-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill fw-medium">
+                    <span class="rounded-circle bg-success d-inline-block" style="width: 8px; height: 8px;"></span>
+                    <span>MySQL Conectado &bull; {{ now()->format('d/m/Y') }}</span>
+                </span>
+
+                <a href="{{ route('ventas.create') }}" class="btn btn-primary btn-sm d-none d-md-inline-flex align-items-center gap-2 shadow-sm">
                     <i class="bi bi-plus-lg"></i>
                     <span>Nueva Venta</span>
                 </a>
