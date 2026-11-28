@@ -1,0 +1,24 @@
+$kind: http-request
+name: POST /api/ventas
+url: "{{base_url}}/ventas"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "cliente_id": 1,
+      "metodo_pago": "tarjeta",
+      "notas": "Venta registrada desde Postman",
+      "aplicar_iva": true,
+      "productos": [
+        {
+          "producto_id": 1,
+          "cantidad": 1
+        }
+      ]
+    }
+order: 3000

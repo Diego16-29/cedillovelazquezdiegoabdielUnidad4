@@ -1,0 +1,19 @@
+$kind: http-request
+name: PUT /api/clientes/{id}
+url: "{{base_url}}/clientes/1"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "nombre": "Alejandro",
+      "apellidos": "Torres Villaseñor",
+      "email": "alejandro.torres@grupovanguardia.mx",
+      "telefono": "5531204999",
+      "direccion": "Av. Paseo de la Reforma 412, Piso 10, CDMX"
+    }
+order: 4000

@@ -1,0 +1,10 @@
+/vendor
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/storage/logs/*.log
+.env
+.git
+/DOCUMENTACION/ENTREGA_FINAL/*.docx
+/DOCUMENTACION/ENTREGA_FINAL/*.pdf

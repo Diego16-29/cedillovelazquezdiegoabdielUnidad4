@@ -1,0 +1,8 @@
+$kind: http-request
+name: DELETE /api/clientes/{id}
+url: "{{base_url}}/clientes/5"
+method: DELETE
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 5000
