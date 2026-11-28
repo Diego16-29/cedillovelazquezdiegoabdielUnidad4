@@ -1,0 +1,22 @@
+$kind: http-request
+name: PUT /api/productos/{id}
+url: "{{base_url}}/productos/1"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "categoria_id": 1,
+      "sku": "LAP-PRO-001",
+      "nombre": "Laptop Empresarial ThinkBook 14 Gen 6 (Actualizada)",
+      "descripcion": "Actualizado vía API REST",
+      "precio_compra": 14500.00,
+      "precio_venta": 19200.00,
+      "existencias": 15,
+      "stock_minimo": 5
+    }
+order: 4000

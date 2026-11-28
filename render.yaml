@@ -1,0 +1,30 @@
+# =========================================================================
+# Especificación de Infraestructura en la Nube (Infrastructure as Code - IaC)
+# Proveedor Cloud: Render Cloud / Docker Cloud
+# Proyecto: SIGE - Sistema Integral de Gestión Empresarial (Unidad 4)
+# =========================================================================
+
+services:
+  - type: web
+    name: sige-empresarial-cloud
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    numInstances: 2
+    healthCheckPath: /api/status
+    envVars:
+      - key: APP_NAME
+        value: "SIGE - Sistema Integral de Gestión Empresarial"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_NODE_NAME
+        value: "SIGE-CLOUD-REPLICA"
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: DB_CONNECTION
+        value: mysql
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database

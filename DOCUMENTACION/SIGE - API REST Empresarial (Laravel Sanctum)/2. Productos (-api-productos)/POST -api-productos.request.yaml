@@ -1,0 +1,22 @@
+$kind: http-request
+name: POST /api/productos
+url: "{{base_url}}/productos"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "categoria_id": 1,
+      "sku": "LAP-PM-900",
+      "nombre": "Laptop Corporativa Postman Edition",
+      "descripcion": "Equipo dado de alta desde Postman",
+      "precio_compra": 12000.00,
+      "precio_venta": 16500.00,
+      "existencias": 10,
+      "stock_minimo": 3
+    }
+order: 3000

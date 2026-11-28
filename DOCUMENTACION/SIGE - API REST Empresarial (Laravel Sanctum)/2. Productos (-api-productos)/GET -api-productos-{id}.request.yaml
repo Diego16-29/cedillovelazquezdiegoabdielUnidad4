@@ -1,0 +1,8 @@
+$kind: http-request
+name: GET /api/productos/{id}
+url: "{{base_url}}/productos/1"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 2000

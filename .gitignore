@@ -3,6 +3,9 @@
 .env
 .env.backup
 .env.production
+docker/ssl/*.key
+DOCUMENTACION/ENTREGA_FINAL/*.docx
+DOCUMENTACION/ENTREGA_FINAL/*.pdf
 .phpactor.json
 .phpunit.result.cache
 /.codex

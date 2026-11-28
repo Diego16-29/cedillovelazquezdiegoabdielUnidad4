@@ -1,0 +1,5 @@
+$kind: collection
+description: Colección oficial de Postman para probar los Web Services propios (API REST) del Sistema Integral de Gestión Empresarial (SIGE).
+variables:
+  base_url: http://127.0.0.1:8000/api
+  token: ""
