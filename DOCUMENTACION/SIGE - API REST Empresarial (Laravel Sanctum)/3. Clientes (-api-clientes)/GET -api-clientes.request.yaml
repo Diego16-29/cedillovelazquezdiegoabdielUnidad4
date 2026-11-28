@@ -1,0 +1,8 @@
+$kind: http-request
+name: GET /api/clientes
+url: "{{base_url}}/clientes"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 1000

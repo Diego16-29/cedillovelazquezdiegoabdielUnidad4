@@ -1,0 +1,24 @@
+$kind: http-request
+name: POST /api/login (Obtener Token Bearer)
+url: "{{base_url}}/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "admin@sige.com",
+      "password": "Admin1234*",
+      "device_name": "Postman-SIGE"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      var jsonData = pm.response.json();
+      if (jsonData.access_token) {
+          pm.collectionVariables.set('token', jsonData.access_token);
+      }
+    language: text/javascript
+order: 1000

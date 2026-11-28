@@ -1,0 +1,20 @@
+$kind: http-request
+name: POST /api/clientes
+url: "{{base_url}}/clientes"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "nombre": "Daniel",
+      "apellidos": "Ibarra Mendoza",
+      "email": "daniel.ibarra@postman.mx",
+      "telefono": "5533445566",
+      "direccion": "Av. Insurgentes Sur 950, CDMX",
+      "fecha_registro": "2026-11-05"
+    }
+order: 3000

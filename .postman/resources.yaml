@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 68c56126-a28b-40bd-81b7-a48d33194d8a
+
+localResources:
+  collections:
+    - ../DOCUMENTACION/SIGE - API REST Empresarial (Laravel Sanctum)
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../DOCUMENTACION/SIGE - API REST Empresarial (Laravel Sanctum): 9f8c7d6e-5b4a-4c3d-8e2f-1a0b9c8d7e6f

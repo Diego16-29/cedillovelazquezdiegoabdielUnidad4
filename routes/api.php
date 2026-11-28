@@ -7,12 +7,15 @@ use App\Http\Controllers\Api\VentaApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Endpoint público de estado del servicio API REST
+// Endpoint público de estado del servicio API REST y nodo del clúster
 Route::get('/status', function () {
     return response()->json([
         'status' => 'online',
         'system' => 'SIGE - Sistema Integral de Gestión Empresarial',
-        'version' => '1.0.1',
+        'version' => '1.1.0-cloud',
+        'node' => env('APP_NODE_NAME', gethostname()),
+        'load_balancer' => request()->header('X-Load-Balancer', 'direct'),
+        'secure_https' => request()->isSecure(),
         'timestamp' => now()->toIso8601String(),
     ]);
 })->name('api.status');

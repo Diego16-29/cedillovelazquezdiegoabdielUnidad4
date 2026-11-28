@@ -466,10 +466,13 @@
         </main>
 
         <footer class="py-3 px-4 border-top bg-white text-muted small d-flex flex-wrap justify-content-between align-items-center">
-            <span><strong>SIGE v1.0.1</strong> &mdash; Sistema Integral de Gestión Empresarial</span>
-            <span class="d-flex align-items-center gap-2">
+            <span><strong>SIGE Cloud v1.1</strong> &mdash; Sistema Integral de Gestión Empresarial</span>
+            <span class="d-flex flex-wrap align-items-center gap-2">
+                <span class="badge badge-soft-primary">
+                    <i class="bi bi-hdd-network me-1"></i>Nodo: {{ env('APP_NODE_NAME', gethostname()) }}
+                </span>
                 <a href="{{ route('api.status') }}" target="_blank" class="badge badge-soft-success text-decoration-none">
-                    <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i>API Online
+                    <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i>API &amp; SSL Online
                 </a>
                 <span>Ingeniería en Desarrollo de Software &bull; Laravel {{ app()->version() }} &bull; PHP {{ PHP_VERSION }}</span>
             </span>

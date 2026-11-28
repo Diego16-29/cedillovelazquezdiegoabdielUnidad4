@@ -1,0 +1,8 @@
+$kind: http-request
+name: POST /api/logout (Revocar Token)
+url: "{{base_url}}/logout"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 2000
